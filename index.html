@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bachelor of Computer Applications (BCA) Department - Explore our programs, faculty, courses, and campus life. Build your future in technology.">
+    <meta name="keywords" content="BCA, Computer Applications, College, Department, Programming, Technology">
+    <title>BCA Department | Bachelor of Computer Applications Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-loading">
+
+    <!-- ============================== -->
+    <!--        NAVIGATION BAR          -->
+    <!-- ============================== -->
+    <header id="navbar">
+        <nav class="nav-container">
+            <!-- Logo -->
+            <a href="#home" class="nav-logo">
+                <i class="fas fa-laptop-code"></i>
+                <span class="dept-name-short">BCA Department</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <!-- Full-Stack Authentication Links -->
+                <li id="navAuthItem"><a href="login.html" id="authBtn" class="nav-link-auth"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#courses" class="nav-link" data-section="courses">Courses</a></li>
+                <li><a href="#faculty" class="nav-link" data-section="faculty">Faculty</a></li>
+                <li><a href="#timetable" class="nav-link" data-section="timetable">Timetable</a></li>
+                <li class="logged-in-only"><a href="#documents" class="nav-link" data-section="documents">Documents</a></li>
+                <li class="logged-in-only"><a href="#attendance" class="nav-link" data-section="attendance">Attendance</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ============================== -->
+    <!--         HOME / HERO            -->
+    <!-- ============================== -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <!-- Animated floating shapes -->
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="animate-on-scroll">Welcome to <br><span class="gradient-text dept-name-full">BCA Department</span></h1>
+            <p class="hero-subtitle animate-on-scroll">Empowering the next generation of technology leaders through innovation, creativity, and excellence in education.</p>
+            
+            <div class="hero-stats animate-on-scroll">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="500">0</span>+
+                    <span class="stat-label">Students</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="25">0</span>+
+                    <span class="stat-label">Faculty</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="95">0</span>%
+                    <span class="stat-label">Placement</span>
+                </div>
+            </div>
+            
+            <div class="hero-buttons animate-on-scroll">
+                <a href="#about" class="btn btn-primary">
+                    <span>Explore More</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#courses" class="btn btn-outline">
+                    <span>View Courses</span>
+                    <i class="fas fa-book-open"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--     ANNOUNCEMENTS BANNER       -->
+    <!-- ============================== -->
+    <div class="announcements-banner">
+        <div class="container announcements-container">
+            <span class="banner-tag"><i class="fas fa-bullhorn animate-pulse"></i> Announcements:</span>
+            <div class="banner-ticker" id="announcementsTicker">
+                <span class="ticker-item">Welcome to the new Full-Stack BCA Department Web Portal. Login to view your customized Student or Faculty dashboard!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!--         ABOUT SECTION          -->
+    <!-- ============================== -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-info-circle"></i> About Us</span>
+                <h2>About the <span class="gradient-text">Department</span></h2>
+                <p class="section-subtitle">Discover who we are and what drives our commitment to academic excellence</p>
+            </div>
+
+            <div class="about-grid">
+                <!-- About Introduction Card -->
+                <div class="about-intro animate-on-scroll">
+                    <div class="about-icon-wrapper">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Department Overview</h3>
+                    <p>The Department of Computer Applications (BCA) was established with the vision to produce industry-ready professionals in the field of Information Technology. Our state-of-the-art infrastructure and experienced faculty ensure that students receive a comprehensive education that blends theoretical foundations with practical expertise.</p>
+                    <p>With a curriculum designed in collaboration with industry experts, we focus on emerging technologies, software development, and data science to prepare graduates for the dynamic world of technology.</p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>NAAC Accredited</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Industry Partnerships</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Modern Labs</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Research Focused</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vision & Mission Cards -->
+                <div class="vision-mission-wrapper">
+                    <div class="vm-card vision-card animate-on-scroll">
+                        <div class="vm-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To be a center of excellence in computer science education, fostering innovation and producing graduates who lead technological transformation in society and industry worldwide.</p>
+                        <div class="vm-decoration"></div>
+                    </div>
+                    <div class="vm-card mission-card animate-on-scroll">
+                        <div class="vm-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <ul class="mission-list">
+                            <li><i class="fas fa-chevron-right"></i> Provide quality education in computer applications with a strong foundation in core computing principles</li>
+                            <li><i class="fas fa-chevron-right"></i> Cultivate problem-solving skills and foster creative thinking through hands-on projects</li>
+                            <li><i class="fas fa-chevron-right"></i> Bridge the gap between academia and industry through internships and collaborations</li>
+                            <li><i class="fas fa-chevron-right"></i> Encourage ethical practices and responsible use of technology</li>
+                        </ul>
+                        <div class="vm-decoration"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--        COURSES SECTION         -->
+    <!-- ============================== -->
+    <section id="courses" class="section courses-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-book"></i> Our Curriculum</span>
+                <h2>Courses <span class="gradient-text">Offered</span></h2>
+                <p class="section-subtitle">Comprehensive curriculum designed to build strong foundations and practical skills</p>
+                <div class="search-box-wrapper animate-on-scroll">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="courseSearchInput" placeholder="Search courses by code, name, or keywords...">
+                </div>
+            </div>
+
+            <!-- Dynamic Courses Grid -->
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Fallback content (will be overwritten by DB contents) -->
+                <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading courses from database...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--        FACULTY SECTION         -->
+    <!-- ============================== -->
+    <section id="faculty" class="section faculty-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-chalkboard-teacher"></i> Our Team</span>
+                <h2>Meet Our <span class="gradient-text">Faculty</span></h2>
+                <p class="section-subtitle">Experienced and dedicated educators committed to shaping the future of technology</p>
+            </div>
+
+            <div class="faculty-grid">
+                <!-- Faculty Card 1 -->
+                <div class="faculty-card animate-on-scroll">
+                    <div class="faculty-image-wrapper">
+                        <img src="images/faculty1.png" alt="Dr. Rajesh Kumar - Head of Department" loading="lazy">
+                        <div class="faculty-overlay">
+                            <div class="faculty-social">
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Rajesh Kumar</h3>
+                        <span class="faculty-designation">Head of Department</span>
+                        <span class="faculty-qualification">Ph.D. in Computer Science, M.Tech</span>
+                    </div>
+                </div>
+
+                <!-- Faculty Card 2 -->
+                <div class="faculty-card animate-on-scroll">
+                    <div class="faculty-image-wrapper">
+                        <img src="images/faculty2.png" alt="Prof. Ananya Sharma - Associate Professor" loading="lazy">
+                        <div class="faculty-overlay">
+                            <div class="faculty-social">
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Ananya Sharma</h3>
+                        <span class="faculty-designation">Associate Professor</span>
+                        <span class="faculty-qualification">M.Tech in Software Engineering</span>
+                    </div>
+                </div>
+
+                <!-- Faculty Card 3 -->
+                <div class="faculty-card animate-on-scroll">
+                    <div class="faculty-image-wrapper">
+                        <img src="images/faculty3.png" alt="Dr. Vikram Singh - Professor" loading="lazy">
+                        <div class="faculty-overlay">
+                            <div class="faculty-social">
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Vikram Singh</h3>
+                        <span class="faculty-designation">Professor</span>
+                        <span class="faculty-qualification">Ph.D. in Data Science, MCA</span>
+                    </div>
+                </div>
+
+                <!-- Faculty Card 4 -->
+                <div class="faculty-card animate-on-scroll">
+                    <div class="faculty-image-wrapper">
+                        <img src="images/faculty4.png" alt="Prof. Priya Patel - Assistant Professor" loading="lazy">
+                        <div class="faculty-overlay">
+                            <div class="faculty-social">
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Priya Patel</h3>
+                        <span class="faculty-designation">Assistant Professor</span>
+                        <span class="faculty-qualification">M.Sc. in Information Technology</span>
+                    </div>
+                </div>
+
+                <!-- Faculty Card 5 -->
+                <div class="faculty-card animate-on-scroll">
+                    <div class="faculty-image-wrapper">
+                        <img src="images/faculty5.png" alt="Dr. Suresh Menon - Professor" loading="lazy">
+                        <div class="faculty-overlay">
+                            <div class="faculty-social">
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Suresh Menon</h3>
+                        <span class="faculty-designation">Professor</span>
+                        <span class="faculty-qualification">Ph.D. in Artificial Intelligence</span>
+                    </div>
+                </div>
+
+                <!-- Faculty Card 6 -->
+                <div class="faculty-card animate-on-scroll">
+                    <div class="faculty-image-wrapper">
+                        <img src="images/faculty6.png" alt="Prof. Deepa Nair - Assistant Professor" loading="lazy">
+                        <div class="faculty-overlay">
+                            <div class="faculty-social">
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Deepa Nair</h3>
+                        <span class="faculty-designation">Assistant Professor</span>
+                        <span class="faculty-qualification">MCA, NET Qualified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--       TIMETABLE SECTION        -->
+    <!-- ============================== -->
+    <section id="timetable" class="section timetable-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-calendar-alt"></i> Schedule</span>
+                <h2>Weekly <span class="gradient-text">Timetable</span></h2>
+                <p class="section-subtitle"><span class="dept-name-short">BCA</span> Semester IV — Dynamic schedule loaded directly from the database</p>
+            </div>
+
+            <div class="timetable-wrapper animate-on-scroll">
+                <div class="timetable-scroll">
+                    <table class="timetable" id="mainTimetableTable">
+                        <thead>
+                            <tr>
+                                <th class="day-col">Day / Time</th>
+                                <th>9:00 – 10:00</th>
+                                <th>10:00 – 11:00</th>
+                                <th>11:00 – 11:15</th>
+                                <th>11:15 – 12:15</th>
+                                <th>12:15 – 1:15</th>
+                                <th>1:15 – 2:00</th>
+                                <th>2:00 – 3:00</th>
+                                <th>3:00 – 4:00</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetableBody">
+                            <!-- Dynamic rows generated by JS from DB -->
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Legend -->
+                <div class="timetable-legend">
+                    <div class="legend-item"><span class="legend-color core"></span> Core Subject</div>
+                    <div class="legend-item"><span class="legend-color elective"></span> Elective</div>
+                    <div class="legend-item"><span class="legend-color lab"></span> Lab / Practical</div>
+                    <div class="legend-item"><span class="legend-color seminar"></span> Seminar</div>
+                    <div class="legend-item"><span class="legend-color sports"></span> Sports / Library</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--    EDUCATIONAL DOCUMENT CENTER -->
+    <!-- ============================== -->
+    <section id="documents" class="section documents-section logged-in-only">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-folder-open"></i> Resources</span>
+                <h2>Educational <span class="gradient-text">Document Center</span></h2>
+                <p class="section-subtitle">Access, upload, and manage academic resources and study materials</p>
+            </div>
+
+            <div class="docs-dashboard-layout">
+                <!-- Sidebar / Upload Section (Only for Faculty) -->
+                <div class="docs-sidebar faculty-only" id="docsUploadSidebarSection" style="display: none;">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h4><i class="fas fa-file-upload"></i> Upload New Resource</h4>
+                        </div>
+                        <form id="docsSectionUploadForm" class="dashboard-form">
+                            <div class="form-group">
+                                <label for="docsSectionTitle">Resource Title</label>
+                                <input type="text" id="docsSectionTitle" placeholder="e.g. Unit 2 - Operating Systems Notes" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="docsSectionFile">Select File</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="docsSectionFile" name="document">
+                                    <p class="file-hint">Optional: Upload a file</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="docsSectionManual">Manual Entry / Link</label>
+                                <textarea id="docsSectionManual" placeholder="Enter notes, links, or manual resource details here..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" id="docsSectionUploadBtn">
+                                <span>Save Resource</span>
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </button>
+                            <span class="success-message" id="docsSectionUploadSuccess"></span>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Main Content / List Section -->
+                <div class="docs-main-content">
+                    <div class="db-card">
+                        <div class="db-card-header docs-list-header">
+                            <h4><i class="fas fa-list"></i> Available Resources</h4>
+                            <div class="docs-filter">
+                                <input type="text" id="docsSectionSearchInput" placeholder="Search by title or uploader...">
+                            </div>
+                        </div>
+                        <div class="docs-grid-container" id="docsSectionGrid">
+                            <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Initializing document library...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--   ATTENDANCE MANAGEMENT SYSTEM -->
+    <!-- ============================== -->
+    <section id="attendance" class="section attendance-section logged-in-only">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-calendar-check"></i> Attendance</span>
+                <h2>Attendance <span class="gradient-text">Management System</span></h2>
+                <p class="section-subtitle">Track, mark, and monitor student attendance across departments</p>
+            </div>
+
+            <div class="attendance-dashboard-layout">
+                <!-- Faculty Attendance Marker (Only for Faculty) -->
+                <div class="attendance-sidebar faculty-only" id="attendanceFacultySidebarSection" style="display: none;">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h4><i class="fas fa-user-edit"></i> Mark Daily Attendance</h4>
+                        </div>
+                        <form id="markAttendanceFormSection" class="dashboard-form">
+                            <div class="form-group">
+                                <label for="attendanceCourseSection">Select Course</label>
+                                <select id="attendanceCourseSection" required>
+                                    <option value="">-- Choose Course --</option>
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="attendanceDateSection">Select Date</label>
+                                <input type="date" id="attendanceDateSection" required>
+                            </div>
+                            
+                            <div class="attendance-students-list-wrapper">
+                                <div class="list-header">
+                                    <span>Student Name</span>
+                                    <span>Status</span>
+                                </div>
+                                <div id="attendanceStudentsListSection" class="attendance-students-list">
+                                    <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading students...</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="manualRegNo">Manual Entry (Reg No)</label>
+                                <div class="manual-entry-row">
+                                    <input type="text" id="manualRegNo" placeholder="Enter Reg No manually">
+                                    <select id="manualStatus">
+                                        <option value="present">Present</option>
+                                        <option value="absent">Absent</option>
+                                    </select>
+                                </div>
+                                <p class="file-hint">Use this for students not in the list above.</p>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full" id="saveAttendanceBtnSection">
+                                <span>Save Attendance</span>
+                                <i class="fas fa-save"></i>
+                            </button>
+                            <span class="success-message" id="attendanceSaveSuccessSection"></span>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Student Attendance View / Faculty Reports -->
+                <div class="attendance-main-content">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h4><i class="fas fa-chart-pie"></i> Attendance Report</h4>
+                        </div>
+                        
+                        <!-- Student Stats View -->
+                        <div id="studentAttendanceViewSection" class="student-only">
+                            <div class="attendance-stats-grid" id="studentAttendanceStatsSection">
+                                <!-- Stats cards here -->
+                            </div>
+                            <div class="mt-24">
+                                <h5>Detailed History</h5>
+                                <div class="attendance-history-list" id="studentAttendanceHistorySection">
+                                    <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading report...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Faculty Stats View -->
+                        <div id="facultyAttendanceViewSection" class="faculty-only" style="display: none;">
+                            <div class="attendance-stats-grid" id="facultyAttendanceStatsSection">
+                                <!-- Stats cards here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--        CONTACT SECTION         -->
+    <!-- ============================== -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag"><i class="fas fa-paper-plane"></i> Get in Touch</span>
+                <h2>Contact <span class="gradient-text">Us</span></h2>
+                <p class="section-subtitle">Have questions? Reach out to us and we'll be happy to help</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Form (Submits to DB API endpoint) -->
+                <div class="contact-form-wrapper animate-on-scroll">
+                    <form id="contactForm" class="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">
+                                <i class="fas fa-tag"></i> Subject
+                            </label>
+                            <input type="text" id="subject" name="subject" placeholder="Enter subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">
+                                <i class="fas fa-comment-dots"></i> Message
+                            </label>
+                            <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                            <span class="error-message" id="messageError"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <!-- Success message -->
+                        <div class="form-success" id="formSuccess">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Thank you! Your message has been saved in our database. We will review it shortly.</p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info-wrapper animate-on-scroll">
+                    <div class="contact-info-card">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Our Address</h4>
+                                <p>BCA Department, University College Campus<br>MG Road, Bangalore - 560001<br>Karnataka, India</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Phone Number</h4>
+                                <p>+91 80 2222 3333<br>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Email Address</h4>
+                                <p>bca@university.edu.in<br>admissions@university.edu.in</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Office Hours</h4>
+                                <p>Monday – Friday: 9:00 AM – 5:00 PM<br>Saturday: 9:00 AM – 1:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Embed -->
+                    <div class="map-wrapper">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0098186839257!2d77.5945627!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBangalore%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1"
+                            width="100%"
+                            height="250"
+                            style="border:0; border-radius: 16px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="BCA Department Location on Google Maps">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!--            FOOTER              -->
+    <!-- ============================== -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Footer Brand -->
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo">
+                        <i class="fas fa-laptop-code"></i>
+                        <span class="dept-name-short">BCA Department</span>
+                    </a>
+                    <p>Empowering the next generation of leaders through innovation, creativity, and excellence in education.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Courses</a></li>
+                        <li><a href="#faculty"><i class="fas fa-chevron-right"></i> Faculty</a></li>
+                        <li><a href="#timetable"><i class="fas fa-chevron-right"></i> Timetable</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Useful Links -->
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> University Portal</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Student Login</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Library</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Exam Results</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Placement Cell</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Alumni</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to our newsletter for the latest updates and announcements.</p>
+                    <form class="newsletter-form" onsubmit="return false;">
+                        <input type="email" placeholder="Your email address" aria-label="Email for newsletter">
+                        <button type="button" aria-label="Subscribe to newsletter">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span class="dept-name-short">BCA Department</span>, University College. All rights reserved.</p>
+                <p>Designed with <i class="fas fa-heart" style="color: #ef4444;"></i> for Academic Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ========================================== -->
+    <!--            MODALS & OVERLAYS               -->
+    <!-- ========================================== -->
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-user-lock"></i></div>
+                <h3>Academic Portal Login</h3>
+                <p>Sign in using your student or faculty account</p>
+            </div>
+            <form id="loginForm" class="modal-form">
+                <div class="form-group">
+                    <label for="loginUsername"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="loginUsername" placeholder="e.g. student or faculty" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+                    <span>Login</span>
+                    <i class="fas fa-sign-in-alt"></i>
+                </button>
+                <span class="error-message" id="loginError"></span>
+            </form>
+            <div class="login-tip">
+                <p><i class="fas fa-info-circle"></i> <strong>Demo Logins:</strong><br>Student: <code>student</code> / <code>student123</code><br>Faculty: <code>faculty</code> / <code>faculty123</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDENT DASHBOARD MODAL -->
+    <div class="modal modal-large" id="studentModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeStudentModal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-user-graduate"></i></div>
+                <h3>Student Portal Dashboard</h3>
+                <p>Manage your academic registration, check courses, and view schedules</p>
+            </div>
+            <div class="dashboard-grid">
+                <!-- Profile details -->
+                <div class="db-card db-profile">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-id-card"></i> Student Profile</h4>
+                    </div>
+                    <div class="profile-details-list">
+                        <div class="profile-row">
+                            <span class="profile-label">Full Name:</span>
+                            <span class="profile-val" id="studentName">Loading...</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label">Registration No:</span>
+                            <span class="profile-val" id="studentRegNo">Loading...</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label">Program:</span>
+                            <span class="profile-val dept-name-full">Bachelor of Computer Applications</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label">Current Term:</span>
+                            <span class="profile-val">Semester IV</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="profile-label">Status:</span>
+                            <span class="profile-val badge badge-success">Active / Enrolled</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notices -->
+                <div class="db-card db-announcements">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-envelope-open-text"></i> Department Announcements</h4>
+                    </div>
+                    <div class="dashboard-announcements-list" id="studentAnnouncements">
+                        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading notices...</div>
+                    </div>
+                </div>
+
+                <!-- Educational Documents -->
+                <div class="db-card db-documents">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-file-pdf"></i> Educational Documents</h4>
+                    </div>
+                    <div class="dashboard-docs-list" id="studentDocsList">
+                        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading documents...</div>
+                    </div>
+                </div>
+
+                <!-- Custom timetable grid -->
+                <div class="db-card db-full">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-clock"></i> Your Semester Timetable</h4>
+                    </div>
+                    <div class="timetable-scroll mt-16">
+                        <table class="timetable">
+                            <thead>
+                                <tr>
+                                    <th class="day-col">Day / Time</th>
+                                    <th>9:00 – 10:00</th>
+                                    <th>10:00 – 11:00</th>
+                                    <th>11:00 – 11:15</th>
+                                    <th>11:15 – 12:15</th>
+                                    <th>12:15 – 1:15</th>
+                                    <th>1:15 – 2:00</th>
+                                    <th>2:00 – 3:00</th>
+                                    <th>3:00 – 4:00</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTimetableBody">
+                                <!-- Loaded dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FACULTY DASHBOARD MODAL -->
+    <div class="modal modal-large" id="facultyModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeFacultyModal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-user-shield"></i></div>
+                <h3>Faculty Administration Console</h3>
+                <p>Overview department stats, manage course curricula, and read student inquiries</p>
+            </div>
+            
+            <!-- Statistics Widgets -->
+            <div class="stats-row">
+                <div class="stat-widget">
+                    <div class="widget-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="widget-data">
+                        <span class="widget-number" id="widgetStudents">0</span>
+                        <span class="widget-label">Enrolled Students</span>
+                    </div>
+                </div>
+                <div class="stat-widget">
+                    <div class="widget-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="widget-data">
+                        <span class="widget-number" id="widgetCourses">0</span>
+                        <span class="widget-label">Active Courses</span>
+                    </div>
+                </div>
+                <div class="stat-widget">
+                    <div class="widget-icon"><i class="fas fa-envelope-open-text"></i></div>
+                    <div class="widget-data">
+                        <span class="widget-number" id="widgetInquiries">0</span>
+                        <span class="widget-label">Inquiries Received</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Course Manager Form -->
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-plus-circle"></i> Add New Curricular Course</h4>
+                    </div>
+                    <form id="addCourseForm" class="dashboard-form">
+                        <div class="form-group">
+                            <label for="courseCode">Course Code</label>
+                            <input type="text" id="courseCode" placeholder="e.g. BCA-405" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseName">Course Title</label>
+                            <input type="text" id="courseName" placeholder="e.g. Cloud Security Systems" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseDesc">Course Description</label>
+                            <textarea id="courseDesc" rows="3" placeholder="Enter course syllabus, objectives, and description..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="courseCredits">Credits</label>
+                                <input type="number" id="courseCredits" value="4" min="1" max="6" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="courseSem">Semester</label>
+                                <input type="number" id="courseSem" value="4" min="1" max="6" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseType">Course Type</label>
+                            <select id="courseType" required>
+                                <option value="core">Core Subject</option>
+                                <option value="elective">Elective</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Register Course</span>
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <span class="success-message" id="addCourseSuccess"></span>
+                    </form>
+                </div>
+
+                <!-- Document Upload Form -->
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-upload"></i> Upload Educational Material</h4>
+                    </div>
+                    <form id="uploadDocForm" class="dashboard-form" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="docTitle">Document Title</label>
+                            <input type="text" id="docTitle" placeholder="e.g. Java Unit 1 Notes" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="docFile">Choose File (All types allowed)</label>
+                            <input type="file" id="docFile" name="document" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="uploadDocBtn">
+                            <span>Upload Document</span>
+                            <i class="fas fa-file-upload"></i>
+                        </button>
+                        <span class="success-message" id="uploadDocSuccess"></span>
+                    </form>
+                </div>
+
+                <!-- Manual Student Entry Form -->
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-user-plus"></i> Manual Student Registration</h4>
+                    </div>
+                    <form id="addStudentForm" class="dashboard-form">
+                        <div class="form-group">
+                            <label for="regFullName">Full Name</label>
+                            <input type="text" id="regFullName" placeholder="e.g. Rahul Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regNo">Registration Number</label>
+                            <input type="text" id="regNo" placeholder="e.g. U19KU23S0050" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regUsername">Username</label>
+                            <input type="text" id="regUsername" placeholder="e.g. rahul_s" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email Address</label>
+                            <input type="email" id="regEmail" placeholder="e.g. rahul@student.edu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Default Password</label>
+                            <input type="password" id="regPassword" value="student123" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Register Student</span>
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <span class="success-message" id="addStudentSuccess"></span>
+                    </form>
+                </div>
+
+                <!-- Inbox for Inquiries -->
+                <div class="db-card db-inquiries">
+                    <div class="db-card-header">
+                        <h4><i class="fas fa-inbox"></i> Student Inquiries Inbox</h4>
+                    </div>
+                    <div class="inbox-list" id="inquiriesInbox">
+                        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading inquiries...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

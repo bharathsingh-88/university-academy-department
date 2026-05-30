@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Access your student or faculty academic portal. Securely log in to view timetables, announcements, and manage courses.">
+    <title>Academic Portal Login | University Department</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Modern Design System Tokens matching the parent site */
+        :root {
+            --primary: #3b82f6;
+            --accent: #6366f1;
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+            --gradient-text: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --neutral-50: #f8fafc;
+            --neutral-100: #f1f5f9;
+            --neutral-800: #1e293b;
+            --neutral-900: #0f172a;
+            --neutral-950: #020617;
+            --success: #10b981;
+            --error: #ef4444;
+            
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: 0.15s ease;
+        }
+
+        /* Reset and Base Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--neutral-950);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Full Screen Animated Background */
+        .background-overlay {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 10% 20%, rgba(59, 130, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(ellipse at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        /* Floating glassmorphic shapes */
+        .shapes-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+            animation: drift 25s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            top: -150px;
+            right: -100px;
+            animation-duration: 30s;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            bottom: -150px;
+            left: -100px;
+            animation-duration: 25s;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 250px;
+            height: 250px;
+            background: #8b5cf6;
+            top: 40%;
+            left: 15%;
+            animation-duration: 20s;
+            animation-delay: -8s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(50px, -60px) scale(1.08) rotate(120deg); }
+            66% { transform: translate(-30px, 40px) scale(0.92) rotate(240deg); }
+        }
+
+        /* Main Container for Card & Brand */
+        .login-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            padding: 24px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Brand Identity */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            background-image: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-logo i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .brand-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .brand-title span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        /* Glassmorphic Card */
+        .login-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4), 
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        /* Form styling */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 4px;
+        }
+
+        .form-group label i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-md);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all var(--transition-base);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2),
+                        inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            color: rgba(255, 255, 255, 0.4);
+            transition: color var(--transition-base);
+            pointer-events: none;
+            font-size: 1rem;
+        }
+
+        .input-wrapper input:focus + .input-icon {
+            color: var(--primary);
+        }
+
+        /* Password Visibility Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: color var(--transition-fast);
+            padding: 4px;
+            z-index: 5;
+        }
+
+        .password-toggle:hover {
+            color: #fff;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .btn-submit {
+            background: var(--gradient-primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.3);
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Custom Demo logins shortcuts */
+        .demo-section {
+            margin-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+        }
+
+        .demo-title {
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .demo-buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-demo {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.82rem;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-demo:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .btn-demo i {
+            font-size: 0.9rem;
+            transition: color var(--transition-fast);
+        }
+
+        .btn-demo-student:hover i {
+            color: var(--primary);
+        }
+
+        .btn-demo-faculty:hover i {
+            color: #10b981;
+        }
+
+        /* Error Messaging */
+        .error-container {
+            min-height: 24px;
+            margin-top: -8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* Footer Link */
+        .back-link-container {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .back-link {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            transform: translateX(-2px);
+        }
+
+        /* Loading Overlay for redirection checks */
+        .loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--neutral-950);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .loader-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive styling */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+            .brand-title {
+                font-size: 1.8rem;
+            }
+            .demo-buttons-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Redirection Check Spinner -->
+    <div class="loader-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p style="font-size: 0.85rem; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.6); text-transform: uppercase;">Checking Session Status...</p>
+    </div>
+
+    <!-- Animated Background elements -->
+    <div class="background-overlay"></div>
+    <div class="shapes-container">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="login-wrapper">
+        <div class="brand-header">
+            <div class="brand-logo">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <h1 class="brand-title">Academic <span>Portal</span></h1>
+            <p class="brand-subtitle">University Academic Departments</p>
+        </div>
+
+        <div class="login-card">
+            <form id="loginForm" class="login-form">
+                
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" placeholder="e.g. student or faculty" required autocomplete="username">
+                        <i class="fas fa-user-circle input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password">
+                        <i class="fas fa-key input-icon"></i>
+                        <span class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="error-container">
+                    <div class="error-message" id="errorMessage">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="errorText">Invalid username or password.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-submit" id="submitBtn">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="demo-section">
+                <div class="demo-title">Quick Demo Logins</div>
+                <div class="demo-buttons-row" style="grid-template-columns: repeat(2, 1fr);">
+                    <button class="btn-demo btn-demo-student" id="demoStudentBtn">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>BCA Student</span>
+                    </button>
+                    <button class="btn-demo btn-demo-faculty" id="demoFacultyBtn">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Faculty</span>
+                    </button>
+                    <button class="btn-demo btn-demo-student" id="demoBbaStudentBtn">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>BBA Student</span>
+                    </button>
+                    <button class="btn-demo btn-demo-student" id="demoBcomStudentBtn">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>B.Com Student</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-link-container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-chevron-left"></i>
+                <span>Back to Portal Homepage</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Script Integration -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const passwordToggle = document.getElementById('passwordToggle');
+            const toggleIcon = document.getElementById('toggleIcon');
+            const submitBtn = document.getElementById('submitBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+
+            // Demo Login Buttons
+            const demoStudentBtn = document.getElementById('demoStudentBtn');
+            const demoFacultyBtn = document.getElementById('demoFacultyBtn');
+            const demoBbaStudentBtn = document.getElementById('demoBbaStudentBtn');
+            const demoBcomStudentBtn = document.getElementById('demoBcomStudentBtn');
+
+            // 1. Session Status Check on Load
+            fetch('/api/auth/session')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.loggedIn) {
+                        window.location.href = 'index.html?showDashboard=true';
+                    } else {
+                        loadingOverlay.classList.add('hidden');
+                    }
+                })
+                .catch(err => {
+                    console.error('Session check error:', err);
+                    loadingOverlay.classList.add('hidden');
+                });
+
+            // 2. Password Visibility Toggle
+            passwordToggle.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                if (type === 'text') {
+                    toggleIcon.classList.remove('fa-eye');
+                    toggleIcon.classList.add('fa-eye-slash');
+                } else {
+                    toggleIcon.classList.remove('fa-eye-slash');
+                    toggleIcon.classList.add('fa-eye');
+                }
+            });
+
+            // 3. Core Login Function (reusable)
+            async function performLogin(username, password) {
+                hideError();
+
+                if (!username || !password) {
+                    showError('Please fill in all fields.');
+                    return;
+                }
+
+                setLoadingState(true);
+
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        // Successful login
+                        window.location.href = 'index.html?showDashboard=true';
+                    } else {
+                        showError(data.error || 'Invalid credentials. Please try again.');
+                        setLoadingState(false);
+                    }
+                } catch (err) {
+                    console.error('Login submit error:', err);
+                    showError('Network/Server connection failed. Try again.');
+                    setLoadingState(false);
+                }
+            }
+
+            // 4. Form Submit Handler
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
+                performLogin(username, password);
+            });
+
+            // 5. Demo Login Auto-fill & Submit
+            demoStudentBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                usernameInput.value = 'student';
+                passwordInput.value = 'student123';
+                performLogin('student', 'student123');
+            });
+
+            demoFacultyBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                usernameInput.value = 'faculty';
+                passwordInput.value = 'faculty123';
+                performLogin('faculty', 'faculty123');
+            });
+
+            demoBbaStudentBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                usernameInput.value = 'bbastudent';
+                passwordInput.value = 'student123';
+                performLogin('bbastudent', 'student123');
+            });
+
+            demoBcomStudentBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                usernameInput.value = 'bcomstudent';
+                passwordInput.value = 'student123';
+                performLogin('bcomstudent', 'student123');
+            });
+
+            // Helper functions
+            function showError(msg) {
+                errorText.textContent = msg;
+                errorMessage.style.display = 'flex';
+            }
+
+            function hideError() {
+                errorMessage.style.display = 'none';
+            }
+
+            function setLoadingState(isLoading) {
+                if (isLoading) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `<span>Signing In...</span> <i class="fas fa-spinner fa-spin"></i>`;
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>Sign In</span> <i class="fas fa-arrow-right"></i>`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
